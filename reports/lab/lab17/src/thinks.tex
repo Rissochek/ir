@@ -1,0 +1,28 @@
+\section{Проблемы при выполнении}
+
+\begin{enumerate}
+    \item Тесты робота требуют MongoDB и свободный локальный порт. Если база не запущена, падает не логика робота, а окружение. Перед прогоном база должна отвечать на \texttt{ping}.
+    \item Один тест длинного текста со стеммингом появился после ошибки висячих указателей. Без него повторная поломка снова прошла бы незамеченной.
+    \item Прогон \texttt{ctest} печатает 196 строк. По ним видно имя кейса и результат, отдельно от журнала робота.
+\end{enumerate}
+
+\section{Тестирование}
+
+Повторный прогон 22.12.2026: \texttt{100\% tests passed out of 196}, время 1,78 с. Робот: \texttt{Ran 20 tests}, \texttt{OK}. Сборка с нуля и оба прогона входят в \texttt{tools/run\_all.sh}.
+
+\section{Результаты}
+
+Все 196 тестов Google Test и 20 тестов робота проходят. Имена кейсов отделены:
+\begin{itemize}
+    \item \texttt{Tokenizer.SplitsHyphenatedWords}
+    \item \texttt{RussianStemmer.NounFormsCollapse}
+    \item \texttt{BooleanSearch.NotUsesStoredIdsNotPositions}
+    \item \texttt{IndexBuilder.VByteMatchesUncompressedResults}
+    \item \texttt{TfIdfRanking.FreeQueryKeepsPartialMatches}
+\end{itemize}
+
+\section{Выводы}
+
+Юнит-тесты ловят поломку в конкретном модуле, а не только в готовой выдаче. Отдельный тест на уже найденную ошибку нужен: иначе исправление можно снова сломать. Недостаток текущего набора --- мало проверок на полном корпусе: юнит-тесты работают на маленьких данных, а размеры индекса и примеры запросов проверяются отдельными командами из \texttt{cmd.md}.
+
+\pagebreak

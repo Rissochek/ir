@@ -1,0 +1,24 @@
+db:
+  uri: "mongodb://localhost:27017"
+  name: "ir_robot_test"
+
+logic:
+  timeout: 5
+  workers: 2
+  max_attempts: 2
+  retry_delay: 0.2
+  batch: 4
+  respect_robots: true
+  recrawl_interval: 0
+  stale_after: 60
+  user_agent: "IRLabStudent-test/1.0"
+
+sources:
+  - name: "local-test"
+    crawl_delay: 0.02
+    max_depth: 4
+    allowed_domains: ["127.0.0.1"]
+    url_patterns: ["^http://127\\.0\\.0\\.1:8765/"]
+    deny_patterns: ["/private/"]
+    start_urls: ["http://127.0.0.1:8765/index.html"]
+    sitemap_urls: ["http://127.0.0.1:8765/sitemap.xml"]

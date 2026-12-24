@@ -1,0 +1,44 @@
+db:
+  uri: "mongodb://localhost:27017"
+  name: "ir_econ" 
+
+logic:
+  timeout: 20 
+  max_attempts: 3 
+  retry_delay: 10 
+  batch: 16  
+  respect_robots: true 
+  recrawl_interval: 86400 
+  recrawl_limit: 20
+  user_agent: "IRLabStudent/1.0 (MAI information-retrieval course lab)"
+
+sources:
+  - name: "ruwiki-econ" 
+    crawl_delay: 1.5
+    max_depth: 2
+    allowed_domains:
+      - "ru.wikipedia.org"
+    url_patterns:
+      - "^https://ru\\.wikipedia\\.org/wiki/"
+    deny_patterns:
+      - "^https://ru\\.wikipedia\\.org/wiki/(Служебная|Обсуждение|Википедия|Шаблон|Файл|Категория|Портал|Справка):"
+      - "[?&]action="
+      - "[?&]oldid="
+    start_urls:
+      - "https://ru.wikipedia.org/wiki/Экономика"
+      - "https://ru.wikipedia.org/wiki/Инфляция"
+      - "https://ru.wikipedia.org/wiki/Бюджет"
+
+  - name: "cyberleninka-econ"
+    crawl_delay: 10.0
+    max_depth: 2
+    allowed_domains:
+      - "cyberleninka.ru"
+    url_patterns:
+      - "^https://cyberleninka\\.ru/article/(c/economics-and-business|n/)"
+    deny_patterns:
+      - "/pdf$"
+      - "/viewer"
+      - "^https://cyberleninka\\.ru/(api|search)"
+    start_urls:
+      - "https://cyberleninka.ru/article/c/economics-and-business"
